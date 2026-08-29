@@ -14,7 +14,9 @@ const ClientHome = () => {
         if (!user?.departmentId) return;
         setLoading(true);
         try {
-            const res = await fetch(`http://localhost:3000/department/find-complaint-data/${user.departmentId}`);
+            const res = await fetch(`http://localhost:3000/department/find-complaint-data/${user.departmentId}`, {
+                credentials: "include"
+            });
             const data = await res.json();
             if (res.ok) {
                 setComplaints(data.complaints || []);
@@ -64,6 +66,7 @@ const ClientHome = () => {
             const res = await fetch(`http://localhost:3000/department/update-complaint-status/${complaintId}`, {
                 method: "PUT",
                 headers: { "Content-Type": "application/json" },
+                credentials: "include",
                 body: JSON.stringify({ status: newStatus })
             });
             const data = await res.json();

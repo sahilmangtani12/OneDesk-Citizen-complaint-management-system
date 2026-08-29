@@ -10,8 +10,13 @@ const upload = require("../utils/s3Upload");
 const { classifyComplaint } = require("../utils/aiClassifier");
 
 
-router.post('/create/:id', async (req, res) => {
+router.post('/create/:id', isloggedin, async (req, res) => {
   try {
+    // Ownership check: a logged-in user may only create a citizen profile for themselves
+    if (req.user._id.toString() !== req.params.id) {
+      return res.status(403).json({ message: "Not authorized to create a profile for this user" });
+    }
+
     const {
       profilePhoto,
       fullName,
@@ -78,8 +83,13 @@ router.post('/create/:id', async (req, res) => {
   }
 });
 
-router.get('/find-complaint-data/:id', async (req, res) => {
+router.get('/find-complaint-data/:id', isloggedin, async (req, res) => {
   try {
+    // Ownership check: a citizen may only view their own complaint data
+    if (!req.user.citizenId || req.user.citizenId.toString() !== req.params.id) {
+      return res.status(403).json({ message: "Not authorized to view this citizen's data" });
+    }
+
     const citizen = await citizenModel.findOne({ _id: req.params.id });
     if (citizen) {
       const complaints = await complaintModel
@@ -112,10 +122,17 @@ router.get('/find-complaint-data/:id', async (req, res) => {
 
 router.post(
   "/send-complaint/:id",
+  isloggedin,
   upload.array("images", 5),   // ✅ in-memory upload middleware
   async (req, res) => {
     try {
       const citizenId = req.params.id;
+
+      // Ownership check: a citizen may only file complaints under their own citizen profile
+      if (!req.user.citizenId || req.user.citizenId.toString() !== citizenId) {
+        return res.status(403).json({ message: "Not authorized to submit a complaint for this citizen" });
+      }
+
       const body = req.body || {};
 
       // Destructure fields

@@ -2,7 +2,7 @@ import React, { useState, useEffect } from "react";
 import { useAuth } from "./AuthContext";
 import CitizenComplaintForm from "./CitizenComplaintForm";
 
-export default function FreelancerHome() {
+export default function CitizenHome() {
   const { user } = useAuth();
   const [jobs, setJobs] = useState([]);
   const [savedJobs, setSavedJobs] = useState([]);
@@ -17,7 +17,8 @@ export default function FreelancerHome() {
       if (!user?.citizenId) return;
 
       const res = await fetch(
-        `http://localhost:3000/citizen/find-complaint-data/${user.citizenId}`
+        `http://localhost:3000/citizen/find-complaint-data/${user.citizenId}`,
+        { credentials: "include" }
       );
 
       // 🔥 HANDLE ERROR PROPERLY

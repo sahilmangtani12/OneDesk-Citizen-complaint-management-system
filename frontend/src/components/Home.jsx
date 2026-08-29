@@ -6,18 +6,17 @@ import Createac from "../assets/Createac.svg";
 import Searchw from "../assets/Searchw.svg";
 import Saveapp from "../assets/Saveapp.svg";
 import second from "../assets/second.png";
-import Slider from "./Slider";
 import { NavLink } from "react-router-dom";
 import { fadeIn, slideIn, zoomIn } from "../animations"; // Import animation settings
 import { useAuth } from "./AuthContext";
-import FreelancerHome from "./FreelancerHome";
+import CitizenHome from "./CitizenHome";
 import DepartmentHome from "./DepartmentHome";
 
 const Home = () => {
   const {isLoggedIn, user} = useAuth();
   if(isLoggedIn){
     if(user.role === "citizen"){
-      return <FreelancerHome/>
+      return <CitizenHome/>
     }else{
       return <DepartmentHome/>
     }
@@ -136,25 +135,13 @@ const Home = () => {
           </div>
         </motion.section>
 
-        {/* Recent Complaints Section */}
-        <motion.section className="bg-white py-16" initial="hidden" animate="visible" variants={fadeIn}>
-          <div className="container mx-auto px-6">
-            <h2 className="text-3xl font-bold text-center mb-12">Recently Resolved Issues</h2>
-            <div className="flex justify-center">
-              <motion.div className="w-[90%] lg:w-[600px] shadow-2xl" variants={zoomIn}>
-                <Slider />
-              </motion.div>
-            </div>
-          </div>
-        </motion.section>
-
         {/* Stats Section */}
         <motion.section className="bg-gradient-to-r from-blue-600 to-purple-700 py-16 text-white" initial="hidden" animate="visible" variants={fadeIn}>
           <div className="container mx-auto px-6 text-center">
             <h2 className="text-3xl font-bold mb-12">Our Impact</h2>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-4xl mx-auto">
               <div>
-                <h3 className="text-4xl font-bold mb-2">10,000+</h3>
+                <h3 className="text-4xl font-bold mb-2">1,000+</h3>
                 <p>Complaints Resolved</p>
               </div>
               <div>

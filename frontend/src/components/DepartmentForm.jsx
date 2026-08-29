@@ -74,6 +74,7 @@ export default function DepartmentForm() {
             const response = await fetch(`http://localhost:3000/department/create/${id}`, {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
+                credentials: "include",
                 body: JSON.stringify(payload)
             });
 

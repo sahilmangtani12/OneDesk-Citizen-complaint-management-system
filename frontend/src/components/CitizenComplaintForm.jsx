@@ -93,6 +93,7 @@ const CitizenComplaintForm = ({ user, onComplaintAdded }) => {
         `http://localhost:3000/citizen/send-complaint/${user.citizenId}`,
         {
           method: "POST",
+          credentials: "include",
           body: formDataToSend, // ❗ NO headers
         }
       );

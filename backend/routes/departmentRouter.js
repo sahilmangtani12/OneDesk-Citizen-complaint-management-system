@@ -7,8 +7,13 @@ const isloggedin = require('../middlewares/isLoggedin');
 const complaintModel = require('../models/complaint-model')
 
 
-router.post('/create/:id', async (req, res) => {
+router.post('/create/:id', isloggedin, async (req, res) => {
     try {
+        // Ownership check: a logged-in user may only create a department profile for themselves
+        if (req.user._id.toString() !== req.params.id) {
+            return res.status(403).json({ message: "Not authorized to create a profile for this user" });
+        }
+
         const {
             departmentName,
             departmentType,
@@ -72,8 +77,13 @@ router.post('/create/:id', async (req, res) => {
     }
 });
 
-router.get('/find-complaint-data/:id', async (req, res) => {
+router.get('/find-complaint-data/:id', isloggedin, async (req, res) => {
     try {
+        // Ownership check: a department account may only view its own complaint data
+        if (!req.user.departmentId || req.user.departmentId.toString() !== req.params.id) {
+            return res.status(403).json({ message: "Not authorized to view this department's data" });
+        }
+
         const department = await departmentModel.findOne({ _id: req.params.id });
         if (department) {
             const complaints = await complaintModel
@@ -106,7 +116,7 @@ router.get('/find-complaint-data/:id', async (req, res) => {
 });
 
 // Update complaint status
-router.put('/update-complaint-status/:id', async (req, res) => {
+router.put('/update-complaint-status/:id', isloggedin, async (req, res) => {
     try {
         const { status } = req.body; // Get new status from request body
         if (!status) {
@@ -117,6 +127,12 @@ router.put('/update-complaint-status/:id', async (req, res) => {
         const complaint = await complaintModel.findById(req.params.id);
         if (!complaint) {
             return res.status(404).json({ message: "Complaint not found" });
+        }
+
+        // Ownership check: a department account may only update complaints
+        // that were actually routed to its own department
+        if (!req.user.departmentId || complaint.departmentID.toString() !== req.user.departmentId.toString()) {
+            return res.status(403).json({ message: "Not authorized to update this complaint" });
         }
 
         // Update status

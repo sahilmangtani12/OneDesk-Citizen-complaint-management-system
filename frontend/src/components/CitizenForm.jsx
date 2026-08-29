@@ -4,7 +4,7 @@ import { useNavigate, useParams } from "react-router-dom";
 import { useAuth } from "./AuthContext";
 
 export default function CitizenForm() {
-  const { user } = useAuth();
+  const { user, setUser } = useAuth();
   const { id } = useParams();
   const navigate = useNavigate();
 
@@ -82,12 +82,18 @@ export default function CitizenForm() {
       const response = await fetch(`http://localhost:3000/citizen/create/${id}`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
+        credentials: "include",
         body: JSON.stringify(payload)
       });
 
       if (!response.ok) throw new Error("Failed to create citizen profile");
 
       const result = await response.json();
+      setUser((prev) => ({
+        ...prev,
+        citizenId: result.citizen._id
+      }));
+      
       alert("Citizen profile created successfully!");
       reset();
       navigate(`/`);
