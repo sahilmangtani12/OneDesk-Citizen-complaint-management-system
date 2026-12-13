@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import { useForm } from "react-hook-form";
 import { useNavigate, useParams } from "react-router-dom";
 import { useAuth } from "./AuthContext";
+import { API } from "../api";
 
 export default function CitizenForm() {
   const { user, setUser } = useAuth();
@@ -79,7 +80,7 @@ export default function CitizenForm() {
         userId: id
       };
 
-      const response = await fetch(`http://localhost:3000/citizen/create/${id}`, {
+      const response = await fetch(`${API}/citizen/create/${id}`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         credentials: "include",

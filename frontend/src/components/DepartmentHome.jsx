@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { useAuth } from "./AuthContext";
+import { API } from "../api";
 
 const ClientHome = () => {
     const { user } = useAuth();
@@ -14,7 +15,7 @@ const ClientHome = () => {
         if (!user?.departmentId) return;
         setLoading(true);
         try {
-            const res = await fetch(`http://localhost:3000/department/find-complaint-data/${user.departmentId}`, {
+            const res = await fetch(`${API}/department/find-complaint-data/${user.departmentId}`, {
                 credentials: "include"
             });
             const data = await res.json();
@@ -63,7 +64,7 @@ const ClientHome = () => {
 
     const handleStatusUpdate = async (complaintId, newStatus) => {
         try {
-            const res = await fetch(`http://localhost:3000/department/update-complaint-status/${complaintId}`, {
+            const res = await fetch(`${API}/department/update-complaint-status/${complaintId}`, {
                 method: "PUT",
                 headers: { "Content-Type": "application/json" },
                 credentials: "include",

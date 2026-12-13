@@ -1,4 +1,5 @@
 import { createContext, useState, useContext, useEffect } from 'react';
+import { API } from "../api";
 export const AuthContext = createContext();
 
 export const AuthProvider = ({ children }) => {
@@ -9,7 +10,7 @@ export const AuthProvider = ({ children }) => {
       // Fetch user on app load
       const checkAuth = async () => {
         try {
-          const res = await fetch('http://localhost:3000/users/api/me', {
+          const res = await fetch(`${API}/users/api/me`, {
             credentials: 'include' 
           });
           if (res.ok) {

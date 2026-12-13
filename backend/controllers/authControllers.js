@@ -5,6 +5,21 @@ const jwt = require('jsonwebtoken');
 const bcrypt = require('bcrypt');
 const { generateToken } = require('../utils/genereteToken')
 
+// Same-origin deployment: Lax is enough. Secure cookies only over HTTPS (production).
+const cookieOptions = {
+  httpOnly: true,
+  secure: process.env.NODE_ENV === 'production',
+  sameSite: 'lax',
+  maxAge: 7 * 24 * 60 * 60 * 1000,
+};
+
+// Never send the password hash back to the browser.
+const publicUser = (user) => {
+  const obj = user.toObject();
+  delete obj.password;
+  return obj;
+};
+
 
 module.exports.createUser = async (req, res) => {
   const isValidEmail = (email) => {
@@ -31,14 +46,10 @@ module.exports.createUser = async (req, res) => {
         password: hash,
       });
       const token = generateToken(user);
-      res.cookie('token', token, {
-        httpOnly: true,
-        secure: false,
-        sameSite: 'Lax',
-      });
+      res.cookie('token', token, cookieOptions);
       return res.status(201).json({
         message: "User Created",
-        user
+        user: publicUser(user)
       });
     }
   } catch (error) {
@@ -58,14 +69,10 @@ module.exports.loginUser = async (req, res) => {
     const result = await bcrypt.compare(password, user.password);
     if (result) {
       const token = generateToken(user);
-      res.cookie('token', token, {
-        httpOnly: true,
-        secure: false,
-        sameSite: 'lax',
-      });
+      res.cookie('token', token, cookieOptions);
       return res.status(200).json({
         message: "User logged in",
-        user,
+        user: publicUser(user),
         islogin: true,
       });
     } else {
@@ -78,10 +85,6 @@ module.exports.loginUser = async (req, res) => {
 };
 
 module.exports.logout = async (req, res) => {
-  res.clearCookie('token', {
-    httpOnly: true,
-    secure: false,   // true for HTTPS
-    sameSite: 'Lax', // 'Lax' works for localhost dev
-  });
+  res.clearCookie('token', { ...cookieOptions, maxAge: undefined });
   res.json("logout successfully");
 };

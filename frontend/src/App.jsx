@@ -11,6 +11,7 @@ import CitizenForm from './components/CitizenForm'
 import {AuthProvider} from './components/AuthContext';
 import DepartmentForm from './components/DepartmentForm'
 import AdminDashboard from './components/AdminDashboard';
+import { API } from "./api";
 function App() {
   const [user, setUser] = useState(null)
 
@@ -18,7 +19,7 @@ function App() {
     // Fetch user on app load
     const checkAuth = async () => {
       try {
-        const res = await fetch('http://localhost:3000/users/api/me', {
+        const res = await fetch(`${API}/users/api/me`, {
           credentials: 'include' // <--- important for cookies!
         });
         if (res.ok) {

@@ -1,6 +1,7 @@
 import { useNavigate, useParams } from 'react-router-dom';
 import { useEffect, useState } from 'react';
 import { useAuth } from './AuthContext';
+import { API } from "../api";
 
 const Department = () => {
   const { id } = useParams();
@@ -9,7 +10,7 @@ const Department = () => {
   const [jobs, setJobs] = useState([]);
 
   useEffect(() => {
-    fetch(`http://localhost:3000/client/jobs/${id}`)
+    fetch(`${API}/client/jobs/${id}`)
       .then(res => res.json())
       .then(data => {
         if (Array.isArray(data.jobs)) {

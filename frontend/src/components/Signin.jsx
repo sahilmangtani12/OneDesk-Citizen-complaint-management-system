@@ -4,6 +4,7 @@ import { useForm } from "react-hook-form";
 import { toast, ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import { useAuth } from "./AuthContext";
+import { API } from "../api";
 
 export default function Signin() {
   const { setIsLoggedIn, setUser } = useAuth();
@@ -21,7 +22,7 @@ export default function Signin() {
 
   const onSubmit = async (data) => {
     try {
-      const response = await fetch("http://localhost:3000/users/create", {
+      const response = await fetch(`${API}/users/create`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json"

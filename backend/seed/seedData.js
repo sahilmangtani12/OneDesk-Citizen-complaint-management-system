@@ -1,4 +1,7 @@
 // backend/seed/seedData.js
+const dns = require("dns");
+dns.setServers(["8.8.8.8", "8.8.4.4"]); // same DNS fix as app.js
+require("dotenv").config(); // load backend/.env
 const mongoose = require("mongoose");
 const faker = require("@faker-js/faker").faker;
 const bcrypt = require("bcrypt");
@@ -115,6 +118,9 @@ async function seed() {
     }));
 
     const citizens = await Citizen.insertMany(citizensData);
+    await Promise.all(
+      citizens.map((c, i) => User.updateOne({ _id: citizenUsers[i]._id }, { citizenId: c._id }))
+    );
 
     console.log("Creating department users...");
     const deptUsersData = departmentTypes.map((type) => {
@@ -164,6 +170,9 @@ async function seed() {
     }));
 
     const departments = await Department.insertMany(departmentsData);
+    await Promise.all(
+      departments.map((d, i) => User.updateOne({ _id: deptUsers[i]._id }, { departmentId: d._id }))
+    );
 
     console.log("Creating complaints...");
     const complaintsData = Array.from({ length: 100 }).map(() => {

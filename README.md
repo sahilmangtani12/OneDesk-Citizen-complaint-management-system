@@ -1,5 +1,7 @@
 # OneDesk — Citizen Complaint Management System
 
+> **Live demo:** _add your Render link here_
+
 A full-stack MERN application that lets citizens file civic complaints (water, electricity, roads, sanitation, etc.), routes them to the correct municipal department,
 and lets departments track and resolve them — with an AI layer that independently verifies whether a complaint was routed to the right department.
 
@@ -135,6 +137,19 @@ cd frontend
 npm install
 npm run dev
 ```
+
+The dev server proxies `/api` to the backend on port 3000 (see `frontend/vite.config.js`), so keep `PORT=3000` in `backend/.env`. Open http://localhost:5173.
+
+---
+
+## Deployment
+
+The app deploys as **one service**: Express serves the API under `/api` and also the built React app, so the browser sees a single origin and the httpOnly login cookie works without CORS or cross-site cookie settings.
+
+- **Database:** MongoDB Atlas (free M0 cluster)
+- **Host:** Render (Docker, see `Dockerfile` and `render.yaml`)
+- **Secrets** (`MONGODB_URI`, `JWT_KEY`, `GEMINI_API_KEY`) are set in the Render dashboard, never committed.
+- To fill an empty database with departments and demo data, run `npm run seed` in `backend/` with `MONGODB_URI` set. **It deletes all existing data first.**
 
 ---
 

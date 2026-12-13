@@ -5,7 +5,7 @@ const multer = require("multer");
 // in the complaint document in MongoDB.
 const upload = multer({
   storage: multer.memoryStorage(),
-  limits: { fileSize: 5 * 1024 * 1024 }, // 5MB per file, adjust if needed
+  limits: { fileSize: 2 * 1024 * 1024 }, // 2MB per file; 5 files as base64 stay under MongoDB's 16MB document limit
 });
 
 module.exports = upload;

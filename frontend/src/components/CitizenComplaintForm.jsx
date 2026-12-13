@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
+import { API } from "../api";
 
 const CitizenComplaintForm = ({ user, onComplaintAdded }) => {
   const [formData, setFormData] = useState({
@@ -90,7 +91,7 @@ const CitizenComplaintForm = ({ user, onComplaintAdded }) => {
       });
 
       const res = await fetch(
-        `http://localhost:3000/citizen/send-complaint/${user.citizenId}`,
+        `${API}/citizen/send-complaint/${user.citizenId}`,
         {
           method: "POST",
           credentials: "include",

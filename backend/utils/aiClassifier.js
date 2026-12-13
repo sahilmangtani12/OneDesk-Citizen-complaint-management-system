@@ -60,7 +60,7 @@ async function callGeminiWithRetry(contents) {
   for (let attempt = 0; attempt <= MAX_RETRIES; attempt++) {
     try {
       return await ai.models.generateContent({
-        model: "gemini-2.5-flash",
+        model: process.env.GEMINI_MODEL || "gemini-3.5-flash-lite",
         contents,
       });
     } catch (err) {

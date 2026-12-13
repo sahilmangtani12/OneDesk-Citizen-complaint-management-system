@@ -1,13 +1,14 @@
 import { useEffect } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useAuth } from './AuthContext';
+import { API } from "../api";
 
 const Logout = () => {
   const {setIsLoggedIn} = useAuth();
   const navigate = useNavigate();
 
   useEffect(() => {
-    fetch(`http://localhost:3000/users/logout`, {
+    fetch(`${API}/users/logout`, {
       method: 'POST',
       credentials: 'include'
     })

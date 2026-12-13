@@ -3,6 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { useForm } from 'react-hook-form'
 import { NavLink } from 'react-router-dom';
 import { useAuth } from './AuthContext';
+import { API } from "../api";
 const Login = () => {
 
   const {setIsLoggedIn, setUser} = useAuth();
@@ -19,7 +20,7 @@ const Login = () => {
 
     try {
 
-      const response = await fetch(`http://localhost:3000/users/login`, {
+      const response = await fetch(`${API}/users/login`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json"

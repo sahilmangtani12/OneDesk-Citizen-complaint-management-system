@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { useAuth } from "./AuthContext";
 import CitizenComplaintForm from "./CitizenComplaintForm";
+import { API } from "../api";
 
 export default function CitizenHome() {
   const { user } = useAuth();
@@ -17,7 +18,7 @@ export default function CitizenHome() {
       if (!user?.citizenId) return;
 
       const res = await fetch(
-        `http://localhost:3000/citizen/find-complaint-data/${user.citizenId}`,
+        `${API}/citizen/find-complaint-data/${user.citizenId}`,
         { credentials: "include" }
       );
 

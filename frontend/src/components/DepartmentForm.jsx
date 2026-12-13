@@ -4,6 +4,7 @@ import { useNavigate, useParams } from "react-router-dom";
 import { useAuth } from "./AuthContext";
 import { toast, ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
+import { API } from "../api";
 
 export default function DepartmentForm() {
     const { user, setUser } = useAuth();
@@ -71,7 +72,7 @@ export default function DepartmentForm() {
                 userId: id
             };
 
-            const response = await fetch(`http://localhost:3000/department/create/${id}`, {
+            const response = await fetch(`${API}/department/create/${id}`, {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
                 credentials: "include",

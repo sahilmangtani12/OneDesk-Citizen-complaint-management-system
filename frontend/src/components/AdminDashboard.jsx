@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { PieChart, Pie, Cell, Tooltip, Legend, ResponsiveContainer } from "recharts";
+import { API } from "../api";
 
 export default function AdminDashboard() {
   const [departments, setDepartments] = useState([]);
@@ -8,7 +9,7 @@ export default function AdminDashboard() {
   // Fetch all departments
   const fetchDepartments = async () => {
     try {
-      const res = await fetch("http://localhost:3000/department/find-all-departments");
+      const res = await fetch(`${API}/department/find-all-departments`);
       const data = await res.json();
       if (res.ok) {
         setDepartments(data.departments);
